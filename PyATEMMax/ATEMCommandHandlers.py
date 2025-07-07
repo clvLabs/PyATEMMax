@@ -557,6 +557,39 @@ class ATEMCommandHandlers():
         self._d.fadeToBlack[mE].state.framesRemaining = self._inBuf.getU8(3)
 
 
+    def _handleTEST(self) -> None:
+        """Test method to see if new methods work"""
+        pass
+
+
+    def _handleFEna(self) -> None:
+        """Handle FEna (Fade Enable/Disable) state updates"""
+        try:
+            mE = self._getBufMixEffect(0)
+            
+            # Get packet bytes
+            byte0 = self._inBuf.getU8(0)
+            byte1 = self._inBuf.getU8(1)
+            
+            # Try to get byte2 safely
+            try:
+                byte2 = self._inBuf.getU8(2)
+            except:
+                byte2 = 0
+            
+            # Parse based on your Wireshark analysis
+            if byte0 == 0 and byte1 == 1:
+                # Enable packet (00 01)
+                self._d.fadeToBlack[mE].disabled = False
+            else:
+                # Disable packet or other pattern
+                self._d.fadeToBlack[mE].disabled = True
+                
+        except Exception as e:
+            # Don't crash on parsing errors
+            pass
+
+
     def _handleColV(self) -> None:
         colorGenerator = self._getBufEnum(0, 8, self._p.colorGenerators)
         self._d.colorGenerator[colorGenerator].hue = self._inBuf.getFloat(2, False, 16, 10)
