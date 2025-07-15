@@ -244,17 +244,28 @@ class ATEMSetterMethods():
             mE: see ATEMMixEffects
             nextTransition: see ATEMTransitionStyles
         """
-
+        print(f"🔍 setTransitionNextTransition called with mE={mE}, nextTransition={nextTransition}")
+        
         mE_val = self.atem.mixEffects[mE].value
-        nextTransition_val = self.atem.transitionStyles[nextTransition].value
+        nextTransition_val = nextTransition
+        
+        print(f"🔍 mE_val={mE_val}, nextTransition_val={nextTransition_val}")
 
         indexMatch:bool = self.switcher._outBuf.getU8(1) == mE_val
+        print(f"🔍 indexMatch={indexMatch}")
 
         self.switcher._prepareCommandPacket("CTTp", 4, indexMatch)
         self.switcher._outBuf.setU8Flag(0, 1)     # Bit 0: Transition Style ON
         self.switcher._outBuf.setU8(1, mE_val)
         self.switcher._outBuf.setU8(3, nextTransition_val)
+        
+        print(f"🔍 Command packet prepared: CTTp, length=4")
+        print(f"🔍 Byte 0 (flag): set to 1")
+        print(f"🔍 Byte 1 (mE): {mE_val}")
+        print(f"🔍 Byte 3 (nextTransition): {nextTransition_val}")
+        
         self.switcher._finishCommandPacket()
+        print(f"🔍 Command packet sent")
 
 
     def setTransitionPreviewEnabled(self, mE: Union[ATEMConstant, str, int], enabled: bool) -> None:
@@ -2510,6 +2521,31 @@ class ATEMSetterMethods():
         self.switcher._outBuf.setU8Flag(0, 0)
         self.switcher._outBuf.setU8(1, mE_val)
         self.switcher._outBuf.setU8(2, rate)
+        self.switcher._finishCommandPacket()
+
+    
+    # Replace your setFadeToBlackDisabled method with this final version:
+
+    def setFadeToBlackDisabled(self, mE: Union[ATEMConstant, str, int], disabled: bool) -> None:
+        mE_val = self.atem.mixEffects[mE].value
+        
+        print(f"Setting FTB disabled: ME{mE_val} = {disabled}")
+        
+        if disabled:
+            # DISABLE packet
+            indexMatch: bool = self.switcher._outBuf.getU8(1) == mE_val
+            self.switcher._prepareCommandPacket("FEna", 4, indexMatch)
+            self.switcher._outBuf.setU8Flag(0, 0)
+            self.switcher._outBuf.setU8(1, mE_val)
+            self.switcher._outBuf.setU8(2, 0)
+            print(f"Sent disable packet: [00 {mE_val:02x} 00]")
+        else:
+            # ENABLE packet
+            self.switcher._prepareCommandPacket("FEna", 4, False)
+            self.switcher._outBuf.setU8(0, 0)
+            self.switcher._outBuf.setU8(1, 1)
+            print(f"Sent enable packet: [00 01]")
+            
         self.switcher._finishCommandPacket()
 
 
