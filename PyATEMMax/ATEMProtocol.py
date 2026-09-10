@@ -29,7 +29,7 @@ class ATEMProtocol:
     UDPPort: int = 9910
 
     # Default timeout for full connection process
-    defaultConnectionTimeout: float = 1.0
+    defaultConnectionTimeout: float = 10.0
 
     # Default timeout for basic handshake
     defaultHandshakeTimeout: float = 0.1
@@ -135,11 +135,16 @@ class ATEMProtocol:
         "KeDV": 'Key DVE',
         "KeFS": 'Keyer Fly',
         "KKFP": 'Keyer Fly Key Frame',
+        "KACC": 'Key Chroma Sample Status',
+        "CACC": 'Chroma Sample Control',
+        "CACK": 'Chroma Key Adjustment Command',
+        "KACk": 'Chroma Key Adjustment Status',
         "DskB": 'Downstream Keyer (B)',
         "DskP": 'Downstream Keyer (P)',
         "DskS": 'Downstream Keyer (S)',
         "FtbP": 'Fade-To-Black',
         "FtbS": 'Fade-To-Black State',
+        "FEna": 'Fade-To-Black Enable/Disable',
         "ColV": 'Color Generator',
         "AuxS": 'Aux Source',
         "CCdP": 'Camera Control',
@@ -149,6 +154,7 @@ class ATEMProtocol:
         "MPCS": 'Media Player Clip Source',
         "MPAS": 'Media Player Audio Source',
         "MPfe": 'Media Player Still Files',
+        "CSTL": 'Clear Media Pool Still',
         "MRPr": 'Macro Run Status',
         "MPrp": 'Macro Properties',
         "MRcS": 'Macro Recording Status',
